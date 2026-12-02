@@ -68,4 +68,4 @@ erDiagram
     }
 ```
 
-`song_versions (song_id, owner_id)` references `songs (id, owner_id)`. `version_styles (song_version_id, owner_id)` references `song_versions (id, owner_id)`, and `(keyboard_style_id, owner_id)` references `keyboard_styles (id, owner_id)`. These composite foreign keys, backed by unique `(id, owner_id)` keys, enforce ownership agreement across relationships. `version_styles` should also have a unique constraint on `(song_version_id, keyboard_style_id)` to prevent attaching the same reusable style twice to one version.
+`song_versions (song_id, owner_id)` references `songs (id, owner_id)`. `version_styles (song_version_id, owner_id)` references `song_versions (id, owner_id)`, and `(keyboard_style_id, owner_id)` references `keyboard_styles (id, owner_id)`. These composite foreign keys, backed by unique `(id, owner_id)` keys, enforce ownership agreement across relationships. The migration defines `version_styles_unique_attachment` as a unique constraint on `(song_version_id, keyboard_style_id)`, preventing the same reusable style from being attached twice to one version.
